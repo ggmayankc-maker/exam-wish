@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All the Best for Your Exam</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 25px;
+        width: 90%;
+        max-width: 420px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.8); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+        color: #ff6f91;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        color: #845ec2;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 17px;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 12px 28px;
+        border: none;
+        border-radius: 30px;
+        background: #ff6f91;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .music-btn {
+        background: #6c5ce7;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 18px;
+        animation: float 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+        }
+        to {
+            transform: translateY(-10vh);
+        }
+    }
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<audio id="bgMusic" loop>
+    <!-- Soft music (royalty-free) -->
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/03/audio_946b6f1a92.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>🌸 All the Best 🌸</h1>
+    <h2 id="name">Dear Student 💖</h2>
+    <p id="wish">
+        Believe in yourself. Stay calm.  
+        You are going to do amazing in your exam 📚✨
+    </p>
+
+    <button onclick="changeWish()">New Wish 💕</button><br>
+    <button class="music-btn" onclick="toggleMusic()">🎵 Play / Pause Music</button>
+</div>
+
+<script>
+    // ✏️ Change student name here
+    const studentName = "Aaruu";
+    document.getElementById("name").innerText = "Dear " + studentName + " 💖";
+
+    const wishes = [
+        "You’ve prepared well. Trust yourself and shine bright! 🌟",
+        "Stay confident and success will follow you 🌈",
+        "Your hard work will bring great results 📘✨",
+        "One step closer to your dreams 💕",
+        "Stay focused and rock the exam 🌸📚"
+    ];
+
+    function changeWish() {
+        const random = Math.floor(Math.random() * wishes.length);
+        document.getElementById("wish").innerText = wishes[random];
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 400);
+
+    const music = document.getElementById("bgMusic");
+    let started = false;
+
+    function startMusic() {
+        if (!started) {
+            music.play();
+            started = true;
+        }
+    }
+
+    function toggleMusic() {
+        if (music.paused) music.play();
+        else music.pause();
+    }
+</script>
+
+</body>
+</html>
